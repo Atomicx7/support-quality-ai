@@ -32,10 +32,10 @@ function App() {
   const load = useCallback(async () => {
     if (!user) return; setBusy(true);
     try {
-      if (page === 'Overview') setData({ dashboard: await get('/api/dashboard'), jobs: await get('/api/jobs') });
+      if (page === 'Overview') { const dashboard=await get('/api/dashboard'); const jobs=user.role==='Support Agent'?[]:await get('/api/jobs'); setData({dashboard,jobs}); }
       if (page === 'Conversations' || page === 'Review queue') {
         const params = new URLSearchParams({ q: query, channel, limit: '100' });
-        const [conversations, evaluations, jobs] = await Promise.all([get(`/api/conversations?${params}`), get('/api/evaluations'), get('/api/jobs')]);
+        const [conversations, evaluations, jobs] = await Promise.all([get(`/api/conversations?${params}`), get('/api/evaluations'), user.role==='Support Agent'?Promise.resolve([]):get('/api/jobs')]);
         const reviewConversations = conversations.filter((c: AnyRecord) => c.evaluation && !c.evaluation.reviewed);
         setData({ conversations: page === 'Review queue' ? reviewConversations : conversations, evaluations, jobs });
       }
@@ -71,7 +71,7 @@ function App() {
 
   if (!user) return <LoginPage accounts={accounts} email={selectedEmail} setEmail={setSelectedEmail} onSubmit={login} error={loginError} busy={loginBusy} />;
   const orgOptions = user.role === 'Super Admin' ? organizations : organizations.filter(o => o.id === user.organizationId);
-  const navGroups = [{ title: 'WORKSPACE', pages: ['Overview', 'Conversations', 'Review queue'] as Page[] }, { title: 'AI GOVERNANCE', pages: ['Model lab', 'Knowledge base', 'Analytics'] as Page[] }];
+  const navGroups = user.role==='Support Agent' ? [{title:'WORKSPACE',pages:['Overview','Conversations'] as Page[]}] : [{ title: 'WORKSPACE', pages: ['Overview', 'Conversations', 'Review queue'] as Page[] }, { title: 'AI GOVERNANCE', pages: ['Model lab', 'Knowledge base', 'Analytics'] as Page[] }];
   return <div className="app-shell">
     <aside className="sidebar">
       <div className="brand"><div className="brand-mark"><Sparkles size={19} /></div><span>aster<span className="brand-dot">.</span><small>SUPPORT INTELLIGENCE</small></span><button className="icon-button collapse"><PanelLeftClose size={16} /></button></div>

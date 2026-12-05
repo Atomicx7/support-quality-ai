@@ -21,6 +21,8 @@ test('API rejects cross-organization reads and enforces role permissions', async
   const agent = await login('Support Agent', 'org_northstar');
   const forbidden = await call(agent.cookie, '/api/knowledge', { method:'POST', body: JSON.stringify({ title:'Forbidden policy',type:'Policy',content:'This policy content should not be accepted by support agents.' }) });
   assert.equal(forbidden.status, 403);
+  assert.equal((await call(agent.cookie,'/api/regression')).status,403);
+  assert.equal((await call(agent.cookie,'/api/observability')).status,403);
 });
 test('structured model output rejects invalid scores, missing criteria and unauthorized citation ids', () => {
   const orgDocs = state.documents.filter(d => d.organizationId === 'org_northstar').map(d => d.id);

@@ -93,7 +93,7 @@ The `mock-quality-v2` baseline passes the seeded tenant-specific reference sets.
 
 ## Tests
 
-Run `npm test` (Node's built-in test runner). The suite currently has 18 passing tests covering API-level tenant isolation and RBAC, deterministic weighted scoring and mandatory checks, immutable prompt/criteria versions, prompt sandbox isolation, reviewer corrections without overwriting originals, reference dataset tenant guards, background queue deduplication, retry/cancel rules, schema/citation validation and regression promotion refusal. The CI workflow runs tests and a production build.
+Run `npm test` (Node's built-in test runner). The suite currently has 19 passing tests covering API-level tenant isolation and RBAC, notification-feed scope, deterministic weighted scoring and mandatory checks, immutable prompt/criteria versions, prompt sandbox isolation, reviewer corrections without overwriting originals, reference dataset tenant guards, background queue deduplication, retry/cancel rules, schema/citation validation and regression promotion refusal. The CI workflow runs tests and a production build.
 
 ## Optional live provider
 

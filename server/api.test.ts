@@ -24,6 +24,15 @@ test('API rejects cross-organization reads and enforces role permissions', async
   assert.equal((await call(agent.cookie,'/api/regression')).status,403);
   assert.equal((await call(agent.cookie,'/api/observability')).status,403);
 });
+test('notification feed is tenant-scoped and limited to actions the role can access', async () => {
+  const manager = await login('Quality Manager', 'org_northstar');
+  const own = await call(manager.cookie, '/api/notifications'); assert.equal(own.status, 200);
+  const ownBody = await own.json() as any; assert.ok(ownBody.notifications.every((item: any) => ['Overview', 'Review queue'].includes(item.page)));
+  assert.equal((await call(manager.cookie, '/api/notifications', {}, 'org_copperline')).status, 404);
+  const agent = await login('Support Agent', 'org_northstar');
+  const agentBody = await (await call(agent.cookie, '/api/notifications')).json() as any;
+  assert.ok(agentBody.notifications.every((item: any) => item.page !== 'Review queue'));
+});
 test('structured model output rejects invalid scores, missing criteria and unauthorized citation ids', () => {
   const orgDocs = state.documents.filter(d => d.organizationId === 'org_northstar').map(d => d.id);
   assert.throws(() => validateModelResult({ results:[{ criterionId:'accuracy',score:121,explanation:'x',excerpt:'x',finding:'verified',citations:[] }] }, ['accuracy'], orgDocs));

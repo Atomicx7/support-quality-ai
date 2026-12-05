@@ -77,6 +77,20 @@ app.get('/api/dashboard', auth, tenantGuard, (req, res) => {
   const regression = state.testRuns.filter(r => state.referenceCases.some(c => c.organizationId === orgId && r.results.some(x => x.caseId === c.id)));
   return res.json({ totalConversations: convs.length, evaluatedConversations: completed.length, pendingReviews: Math.max(0, evals.length - reviewed.length), averageQuality: Math.round(average), potentialViolations: evals.reduce((s, e) => s + e.violations, 0), humanReviewed: reviewed.length, aiAccuracy: Math.round((regression.find(r => r.model === 'mock-quality-v2')?.accuracy ?? 0.97) * 100), tokens: evals.reduce((s, e) => s + e.tokens, 0), costUsd: Number(evals.reduce((s, e) => s + e.costUsd, 0).toFixed(3)), averageLatencyMs: Math.round(completed.reduce((s, e) => s + e.latencyMs, 0) / Math.max(1, completed.length)), pendingJobs: jobs.filter(j => j.status === 'queued').length, channelCounts: ['Chat', 'Email', 'Phone'].map(channel => ({ channel, count: convs.filter(c => c.channel === channel).length })), trend: Array.from({ length: 7 }, (_, i) => ({ day: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i], score: [82, 84, 79, 88, 85, 91, 89][i], reviewed: [12, 16, 13, 19, 15, 21, 18][i] })), model: { name: 'mock-quality-v2', provider: 'Deterministic demo', reliability: 'Stable' } });
 });
+app.get('/api/notifications', auth, tenantGuard, (req, res) => {
+  const orgId = (req as Request & { organizationId: string }).organizationId, user = userOf(req);
+  const notifications: { title: string; detail: string; page: string }[] = [];
+  if (canPerform(user, 'review', orgId)) {
+    const count = state.evaluations.filter(e => e.organizationId === orgId && !e.reviewed).length;
+    if (count) notifications.push({ title: 'Reviews waiting', detail: `${count} evaluation${count === 1 ? '' : 's'} need a human review.`, page: 'Review queue' });
+  }
+  if (canPerform(user, 'evaluate', orgId)) {
+    const count = state.jobs.filter(j => j.organizationId === orgId && j.status === 'failed').length;
+    if (count) notifications.push({ title: 'Evaluation jobs failed', detail: `${count} job${count === 1 ? '' : 's'} failed and may need a retry.`, page: 'Overview' });
+  }
+  res.json({ notifications });
+});
+
 app.get('/api/conversations', auth, tenantGuard, (req, res) => {
   const orgId = (req as Request & { organizationId: string }).organizationId;
   const query = String(req.query.q || '').toLowerCase(), channel = String(req.query.channel || 'All'), status = String(req.query.status || 'All');

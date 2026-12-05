@@ -69,6 +69,7 @@ test('reference datasets accept reviewer-authored expected cases but reject cros
  const payload={conversationId:conversation.id,title:'New tenant-local expected scenario',category:'accuracy',expectedFinding:'verified',expectedScore:90,expectedNote:'Claim agrees with the approved policy evidence.'};
  const accepted=await call(reviewer.cookie,`/api/datasets/${dataset.id}/cases`,{method:'POST',body:JSON.stringify(payload)});assert.equal(accepted.status,201);const result=await accepted.json() as any;
  const cross=await call(reviewer.cookie,`/api/datasets/${dataset.id}/cases`,{method:'POST',body:JSON.stringify({...payload,conversationId:state.conversations.find(c=>c.organizationId==='org_copperline')!.id})});assert.equal(cross.status,404);
+ const otherEvidence=state.documents.find(d=>d.organizationId==='org_copperline')!;const crossCitation=await call(reviewer.cookie,`/api/datasets/${dataset.id}/cases`,{method:'POST',body:JSON.stringify({...payload,evidenceId:otherEvidence.id})});assert.equal(crossCitation.status,400);
  state.referenceCases.splice(state.referenceCases.findIndex(c=>c.id===result.case.id),1);dataset.caseIds.splice(dataset.caseIds.indexOf(result.case.id),1);assert.equal(dataset.caseIds.length,before);
 });
 test('failed regression candidate cannot be promoted through API', async () => {

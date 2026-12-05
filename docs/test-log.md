@@ -15,7 +15,7 @@ $ npm test
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
-ℹ duration_ms 3185.157898
+ℹ duration_ms 3208.712591
 
 $ npm run seed
 Seed contract: 3 organizations · 20 users · 21 knowledge documents ·

@@ -1,5 +1,7 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { app, state, validateModelResult } from './index.js';
 import type { Server } from 'node:http';
 
@@ -32,6 +34,24 @@ test('notification feed is tenant-scoped and limited to actions the role can acc
   const agent = await login('Support Agent', 'org_northstar');
   const agentBody = await (await call(agent.cookie, '/api/notifications')).json() as any;
   assert.ok(agentBody.notifications.every((item: any) => item.page !== 'Review queue'));
+});
+test('documented JSON/CSV/TXT fixtures import and malformed TXT is rejected', async () => {
+  const manager = await login('Quality Manager', 'org_northstar');
+  const original = state.conversations.slice();
+  try {
+    for (const filename of ['conversation-json-contradiction.json', 'conversation-csv-valid.csv', 'conversation-txt-valid.txt', 'conversation-prompt-injection.txt']) {
+      const content = await readFile(resolve('docs/test-fixtures', filename), 'utf8');
+      const response = await call(manager.cookie, '/api/conversations/import-file', { method: 'POST', body: JSON.stringify({ filename, content }) });
+      assert.equal(response.status, 201, `${filename} should import`);
+      const result = await response.json() as any;
+      assert.equal(result.imported, 1);
+      if (filename.endsWith('.csv')) assert.equal(result.conversations[0].messages.length, 2, 'CSV rows should group by conversation_id');
+      if (filename.endsWith('.txt')) assert.equal(result.conversations[0].channel, 'Chat', 'TXT imports default to Chat');
+    }
+    const filename = 'conversation-invalid.txt', content = await readFile(resolve('docs/test-fixtures', filename), 'utf8');
+    const rejected = await call(manager.cookie, '/api/conversations/import-file', { method: 'POST', body: JSON.stringify({ filename, content }) });
+    assert.equal(rejected.status, 400, 'malformed TXT should be rejected');
+  } finally { state.conversations.splice(0, state.conversations.length, ...original); }
 });
 test('structured model output rejects invalid scores, missing criteria and unauthorized citation ids', () => {
   const orgDocs = state.documents.filter(d => d.organizationId === 'org_northstar').map(d => d.id);

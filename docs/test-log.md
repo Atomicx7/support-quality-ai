@@ -9,13 +9,13 @@ $ npm run build
 ✓ Vite production build (1579 modules transformed)
 
 $ npm test
-ℹ tests 19
+ℹ tests 20
 ℹ suites 0
-ℹ pass 19
+ℹ pass 20
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
-ℹ duration_ms 3022.772038
+ℹ duration_ms 3206.673507
 
 $ npm run seed
 Seed contract: 3 organizations · 20 users · 21 knowledge documents ·

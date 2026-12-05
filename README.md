@@ -54,7 +54,7 @@ The demo credentials are fixtures, not production-ready passwords. The session c
 5. Open **Regression testing**, inspect expected-vs-actual case results and per-case latency/cost. Run the cost-saver candidate. The API blocks promotion when classification thresholds or score deviation fail (HTTP 409).
 6. In **Knowledge base**, add a fake policy; in **Settings**, create/publish criteria and prompt versions. In **Overview**, queue an evaluation and inspect retry/cancel controls for worker jobs.
 
-See [`docs/model-comparison.md`](docs/model-comparison.md), [`docs/evaluation-results.md`](docs/evaluation-results.md), [`docs/architecture.md`](docs/architecture.md), and the timed [`docs/demo-script.md`](docs/demo-script.md).
+Use the ready-made synthetic files and test steps in [`docs/test-fixtures/`](docs/test-fixtures/README.md). See also [`docs/model-comparison.md`](docs/model-comparison.md), [`docs/evaluation-results.md`](docs/evaluation-results.md), [`docs/architecture.md`](docs/architecture.md), and the timed [`docs/demo-script.md`](docs/demo-script.md).
 
 ## Architecture
 
@@ -93,7 +93,7 @@ The `mock-quality-v2` baseline passes the seeded tenant-specific reference sets.
 
 ## Tests
 
-Run `npm test` (Node's built-in test runner). The suite currently has 19 passing tests covering API-level tenant isolation and RBAC, notification-feed scope, deterministic weighted scoring and mandatory checks, immutable prompt/criteria versions, prompt sandbox isolation, reviewer corrections without overwriting originals, reference dataset tenant guards, background queue deduplication, retry/cancel rules, schema/citation validation and regression promotion refusal. The CI workflow runs tests and a production build.
+Run `npm test` (Node's built-in test runner). The suite currently has 20 passing tests covering API-level tenant isolation and RBAC, notification-feed scope, JSON/CSV/TXT fixture imports and malformed-file rejection, deterministic weighted scoring and mandatory checks, immutable prompt/criteria versions, prompt sandbox isolation, reviewer corrections without overwriting originals, reference dataset tenant guards, background queue deduplication, retry/cancel rules, schema/citation validation and regression promotion refusal. The CI workflow runs tests and a production build.
 
 ## Optional live provider
 

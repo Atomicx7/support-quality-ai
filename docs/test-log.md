@@ -27,4 +27,4 @@ $ npm audit
 found 0 vulnerabilities
 ```
 
-Docker/PostgreSQL execution was not run in this environment because Docker is not installed. Docker Compose configuration and the pgvector schema are included; verify the compose path on the submission machine before recording.
+Docker/PostgreSQL execution was not run in the verification environment because Docker was not installed. Docker Compose configuration and the pgvector schema are included; the build and automated tests above were run in synthetic/mock mode.

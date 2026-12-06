@@ -23,8 +23,8 @@ Legend: **Implemented in demo** means an application path, API or test exists; i
 | Required seed counts | `buildSeedState`, `npm run seed` | 3 orgs, 20 users, 21 docs, 100 conversations, 6 criteria configs, 9 prompt versions (3/org), 36 completed/reviewed evaluation records, 24 reference cases. |
 | Automated tests | `server/*.test.ts` | 20 tests currently cover tenant/RBAC, tenant-scoped notification feed, JSON/CSV/TXT imports and malformed TXT rejection, scoring, prompt/criteria versioning, human review, dataset isolation, queue processing/dedup/retry/cancel, schema validation and promotion gate. |
 | Docker, `.env.example`, README, architecture | `Dockerfile`, `docker-compose.yml`, `.env.example`, `README.md`, `docs/architecture.md` | Included. No real provider key or real customer data is needed. Docker execution depends on Docker availability. |
-| Screen recording and Google Drive public viewer link | `docs/demo-script.md` | **Manual submission step outstanding:** record 5–10 minutes, upload and set Anyone-with-link viewer access. |
-| Public GitHub repository and meaningful commits | Existing repository/current branch | Need push/submit from the assessment branch as appropriate; no public video link is created here. |
+| Screen recording and Google Drive public viewer link | [Aster walkthrough](https://drive.google.com/file/d/1gEhQJo1XR1W00E06Qm_rwGGdfdDit5Ms/view?usp=drivesdk) | Uploaded 8:24 MP4; Drive permission is Anyone with the link — Reader. The ending includes an architecture and technical-decisions summary card. |
+| Public GitHub repository and meaningful commits | [Public repository](https://github.com/Atomicx7/support-quality-ai) and the active assessment branch | Public repo with incremental commits; the current solution is on the active branch and is being submitted through its PR. |
 
 ## Explicit non-goals for this time-boxed submission
 

@@ -104,7 +104,3 @@ Run `npm test` (Node's built-in test runner). The suite currently has 20 passing
 1. Set `MODEL_PROVIDER=openai` and `OPENAI_MODEL` in `.env`.
 2. Set `OPENAI_API_KEY` locally (never commit it); optionally set `OPENAI_BASE_URL` for an OpenAI-compatible endpoint and `MODEL_COST_PER_1K_USD` for a cost estimate.
 3. Restart the app. Requests time out at 12 seconds, retry one 429/5xx response, validate schema/IDs and fail visibly after invalid output. The free deterministic demo remains available by setting `MODEL_PROVIDER=mock`.
-
-## Verification notes
-
-The repository includes an architecture diagram, seed data, synthetic evaluation scenarios/results, and automated tests. The public demo recording is linked above. Mock measurements are reproducible fixtures, not live-model benchmarks.

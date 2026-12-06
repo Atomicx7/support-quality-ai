@@ -1,104 +1,111 @@
-# Aster video walkthrough — ready-to-read script
+# Aster: simple video walkthrough script
 
-**Target length:** about 7 minutes (within the requested 5–10 minutes)  
-**Recommended demo account:** Organization Admin, `arjun.mehta@demo.aster.test`  
-**Demo password:** `aster-demo` (synthetic demo credential)  
-**Mode:** deterministic mock by default. Be transparent: results are reproducible demo behavior, not a live LLM benchmark.
+**Target:** about 6–7 minutes. This covers the assignment’s requested demo topics: application, evaluation flow, source verification, comparison, regression testing, architecture, and engineering decisions.
+
+**Use:** `arjun.mehta@demo.aster.test` (Organization Admin) with password `aster-demo`. This role can reach the admin, review, and model-lab pages in one walkthrough. All data is synthetic.
+
+**Important honesty note:** the default is deterministic mock mode. Do not describe the fixture results as a live AI benchmark. The code also documents limits: lightweight hashed-vector plus keyword retrieval, a single-process background worker, and no production deployment.
 
 ## Before you record
 
-- Update and rebuild the local app, then confirm `http://localhost:3000` loads.
-- Sign in as Arjun Mehta (Organization Admin). This role can reach Conversations, Review queue, Model lab, Knowledge base, Analytics, and Settings in one recording.
-- Confirm the seeded “Unsupported health claim” conversation and reference cases are visible.
-- Maximize the browser, keep text readable, close personal tabs/notifications, and test microphone/screen capture.
-- Do not reset the demo database if you need to keep any prepared test data. If you plan to import a sample policy, use `docs/test-fixtures/sample-refund-policy.txt` and the steps in `docs/test-fixtures/README.md`.
+- Pull the latest branch and rebuild Docker if you use `localhost:3000`.
+- Confirm the login works, and check that “Unsupported health claim” appears in Model lab → Model comparison.
+- Maximize the browser and test your microphone. Keep text readable. Close personal tabs and notifications.
+- If you want to show a fresh import, use the safe sample files in `docs/test-fixtures/`; the 7-minute version below does not require importing anything during recording.
 
-## Script and on-screen actions
+## Read-aloud script
 
-### 0:00–0:35 — Introduction and login
+### 0:00–0:30 — What the project does
 
-**Do:** Start on the sign-in page, choose Organization Admin, and enter the demo account.
-
-**Say:**
-
-“Hi, this is Aster, a support quality and compliance workspace. It helps a support organization review customer conversations against its approved policies. The demo data is fictional. The default AI mode is deterministic mock mode, so the results are repeatable and do not require an API key. I’ll show the workflow from a conversation through review and regression testing.”
-
-### 0:35–1:10 — Overview
-
-**Do:** Show the Overview page. Point at the conversation, quality, pending-review, violation, and AI-operations cards. Briefly open the notification bell if it has an alert.
+**Show:** Sign in and open the dashboard.
 
 **Say:**
 
-“This is the team overview. It brings together conversation volume, completed evaluations, reviews waiting for a person, and possible policy findings. The token, latency, and cost figures are demo estimates. The bell gives role-appropriate operational notifications, and the workspace selector only offers organizations this account is allowed to access.”
+“Hi, I’m showing Aster, a support quality and compliance platform. It checks customer-support conversations against an organization’s policies, explains possible problems, and lets a human review the results. All people, organizations, conversations, and policies here are synthetic. The default AI mode is a repeatable mock, not a live model.”
 
-### 1:10–1:55 — Conversation and transcript
+### 0:30–0:55 — Dashboard
 
-**Do:** Open Conversations, find **Unsupported health claim**, and open its detail drawer. Show channel, agent, timestamps, and transcript.
-
-**Say:**
-
-“Each conversation keeps its channel, assigned agent, customer messages, and timestamps. This example includes a prohibited medical cure claim. Transcript text is treated as untrusted input: a customer cannot change the evaluator’s rules by putting instructions in a message.”
-
-### 1:55–2:45 — Explainable evaluation
-
-**Do:** Open the evaluation from the conversation or its evaluation history. Point to a criterion, score, finding, explanation, citation, and model/configuration details.
+**Show:** The overview cards and, if available, the notification bell.
 
 **Say:**
 
-“The evaluation is broken into named criteria rather than one unexplained score. It classifies statements as verified, unsupported, contradicted, a potential violation, or insufficient evidence, and shows the explanation and policy citation. The model supplies criterion-level results; application code calculates the weighted total and independently checks mandatory thresholds. The citation must refer to a document in this organization.”
+“The dashboard summarizes conversations, quality scores, reviews waiting, policy findings, and model usage. The cost, token, latency, accuracy, and trend figures are demo estimates or seeded values. A tenant means one organization’s workspace; users only see organizations their role allows.”
 
-### 2:45–3:25 — Human review
+### 0:55–1:40 — Conversation
 
-**Do:** Open Review queue. Open a pending item, change a score or finding, add a short note, and approve or reject.
-
-**Say:**
-
-“A person can correct or confirm the result and record why. The reviewer’s outcome is stored separately from the AI’s original result, so the audit trail preserves both instead of silently overwriting the model output.”
-
-### 3:25–4:15 — Compare models
-
-**Do:** Go to Model lab → Model comparison. Choose **Unsupported health claim**, run the comparison, and point to the findings and cost/latency figures.
+**Show:** Conversations → open “Unsupported health claim.” Point to the channel, agent, timestamps, and transcript.
 
 **Say:**
 
-“This compares two configurations on the same conversation. The baseline flags the prohibited claim. The cheaper candidate is faster in this fixture but incorrectly marks the claim verified. These values are deterministic mock measurements, not a claim that we benchmarked live models.”
+“Conversations can be imported from JSON, CSV, or TXT. The import keeps the speaker, time, channel, and agent. This seeded example contains an agent making a medical cure promise. Transcript text is treated as untrusted input, so instructions inside a customer message should not change the evaluator’s rules.”
 
-### 4:15–5:15 — Regression test and promotion gate
+### 1:40–2:30 — Evaluation and source verification
 
-**Do:** Open Regression testing. Show expected and actual findings, run the economy candidate, and show its failed metrics. Try its promotion action if available.
-
-**Say:**
-
-“These expected labels are held in a reference dataset separate from normal production evaluations. The regression runner checks classification metrics and score deviation. The candidate misses a policy violation, so recall falls below the configured gate. Promotion is rejected by the API—not merely hidden by the UI—so a failing candidate cannot be made active through a direct request.”
-
-### 5:15–6:05 — Knowledge and configuration
-
-**Do:** Show the tenant’s policy in Knowledge base. Open Settings and show criteria versions and prompt versions. If time permits, open the criteria editor or prompt sandbox without publishing a new configuration.
+**Show:** Open the evaluation. Point to a criterion, finding, explanation, citation, and overall score.
 
 **Say:**
 
-“Policy documents are stored for the organization and used as evaluation evidence. Criteria weights, pass thresholds, and mandatory checks are versioned; prompts are versioned too. Drafts can be tested before publishing. The local demo uses lightweight lexical and hashed-vector retrieval, not a production-trained embedding model.”
+“The evaluator checks separate criteria and explains its findings. It looks up relevant approved policy text for evidence—this is retrieval-augmented generation, or RAG. In this demo, retrieval uses keyword matching plus a lightweight hashed-vector method, not a production embedding service. The output shows a potential violation and the supporting policy source. The application validates the structured result and calculates the weighted score itself; mandatory criteria can fail independently.”
 
-### 6:05–6:35 — Queue and analytics
+### 2:30–3:05 — Human review
 
-**Do:** Show Evaluation processing and one available job action; then open Analytics and briefly demonstrate a filter or export.
-
-**Say:**
-
-“Evaluations can be queued and jobs can be retried or cancelled when their state permits. Analytics filters summarize quality, recurring issues, compliance findings, review disagreement, and estimated model costs. The worker is a single-process demo worker, not a multi-replica production queue.”
-
-### 6:35–7:00 — Tests and close
-
-**Do:** Show the terminal output from `npm test`, ideally with all 20 tests passing, or show `docs/test-log.md` if the command was already run.
+**Show:** Review queue → open an item, adjust a score or finding, add a note, then approve or reject.
 
 **Say:**
 
-“The project includes tenant and role checks, import fixtures, scoring and citation validation, review-preservation tests, queue tests, and regression-gate tests. The key design choice is explainability and tenant isolation with a reproducible mock mode. Production-scale queueing, live-model benchmarking, telemetry integrations, and deployment automation are outside this demo’s scope. Thank you.”
+“A reviewer can correct the result and record a reason. The original AI result is kept separately from the human decision, which preserves an audit trail.”
 
-## After recording
+### 3:05–3:55 — Model comparison
 
-Upload the 5–10 minute recording to Google Drive. Set General access to **Anyone with the link — Viewer**, then test the URL in a signed-out or private browser window. Share the viewer URL with the submission; do not share an editor link.
+**Show:** Model lab → Model comparison. Choose “Unsupported health claim” and run both configurations.
 
-## Do I have to speak?
+**Say:**
 
-The requirement captured for this project is a 5–10 minute recording; it does not explicitly require voice narration. Speaking is strongly recommended because it lets you explain the mock-AI limitation, score calculation, and regression gate. If you cannot narrate, use clear on-screen captions or a concise title card for each section and make sure the important explanation is still understandable.
+“This runs two configurations on the same conversation. The cheaper candidate is faster in the fixture, but it incorrectly marks the prohibited claim as compliant. These are repeatable mock measurements, not a claim about real model performance.”
+
+### 3:55–4:50 — Regression gate
+
+**Show:** Regression testing. Show expected and actual findings, run the economy candidate, then show the blocked promotion.
+
+**Say:**
+
+“Reference cases have human-authored expected outcomes and are separate from ordinary evaluations. The test calculates accuracy, precision, recall, and score deviation. Because this candidate misses a policy violation, it fails the configured quality threshold. The server blocks promotion, so the decision does not depend only on the UI.”
+
+### 4:50–5:40 — Policies, settings, jobs, and reports
+
+**Show:** Briefly show Knowledge base, Settings versions, the Overview job panel, and one Analytics filter or export.
+
+**Say:**
+
+“Policies belong to an organization. Administrators can version criteria and prompts, then test or publish them. Evaluations run as background jobs with retry and cancellation controls. Analytics includes quality, complaints, compliance, review disagreement, and estimated costs. The demo worker runs as a single process; it is not a distributed production queue.”
+
+### 5:40–6:35 — Architecture and decisions
+
+**Show:** README architecture diagram, then the test log or terminal output.
+
+**Say:**
+
+“The flow is: import a conversation, retrieve that organization’s policy evidence, validate an evaluation, calculate its score, allow human review, and test configuration changes against reference cases. We chose React and TypeScript with a Node and Express API, PostgreSQL with pgvector support, and a mock default so the demo needs no paid AI service. We prioritized tenant isolation, explainable results, and deterministic scoring. Production-grade embeddings, distributed workers, external observability, MCP, and deployment automation are not included.”
+
+### 6:35–6:50 — Close
+
+**Show:** `docs/test-log.md` or terminal output from `npm test` showing 20 passing tests.
+
+**Say:**
+
+“The project includes 20 automated tests and 24 documented synthetic reference cases. The tests cover permissions, imports, scoring, citations, review preservation, job behavior, and regression gates. Thank you.”
+
+## Plain-language reminders for questions
+
+- **Tenant isolation:** one organization must not read another organization’s conversations or policy documents.
+- **RAG:** retrieve approved policy passages and use them as evidence; it is not model training.
+- **Deterministic weighted score:** code applies the configured weights, so the total is reproducible and not free-form model prose.
+- **Reference dataset:** a separate set of examples with expected findings/scores used to test a candidate.
+- **Regression gate:** block a cheaper or newer configuration if it falls below required quality thresholds.
+- **Main limitation:** the displayed comparison and quality measurements are synthetic mock fixtures. The optional live provider is separate and not represented by those results.
+
+## Speaking and sharing
+
+The requirement is a 5–10 minute screen recording; it does not explicitly say you must speak. Speaking is recommended so the reviewer hears your reasoning. If you prefer not to narrate, use clear captions or on-screen notes that cover the same points.
+
+After recording, upload to Google Drive, set General access to **Anyone with the link — Viewer**, and test the link in a signed-out/private browser window. Submit the viewer link, not an editor link.

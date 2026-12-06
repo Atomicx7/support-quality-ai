@@ -1,111 +1,113 @@
-# Aster: simple video walkthrough script
+# Aster: verified walkthrough script
 
-**Target:** about 6–7 minutes. This covers the assignment’s requested demo topics: application, evaluation flow, source verification, comparison, regression testing, architecture, and engineering decisions.
+**Target:** about 7 minutes. This version distinguishes implemented behavior, automated-test evidence, and deterministic demo fixtures. Do not present fixture metrics as live-model results.
 
-**Use:** `arjun.mehta@demo.aster.test` (Organization Admin) with password `aster-demo`. This role can reach the admin, review, and model-lab pages in one walkthrough. All data is synthetic.
+## Before recording — verify on the machine you will show
 
-**Important honesty note:** the default is deterministic mock mode. Do not describe the fixture results as a live AI benchmark. The code also documents limits: lightweight hashed-vector plus keyword retrieval, a single-process background worker, and no production deployment.
-
-## Before you record
-
-- Pull the latest branch and rebuild Docker if you use `localhost:3000`.
-- Confirm the login works, and check that “Unsupported health claim” appears in Model lab → Model comparison.
-- Maximize the browser and test your microphone. Keep text readable. Close personal tabs and notifications.
-- If you want to show a fresh import, use the safe sample files in `docs/test-fixtures/`; the 7-minute version below does not require importing anything during recording.
+- Pull the active branch and rebuild Docker if using `localhost:3000`.
+- Sign in once with `maya.chen@demo.aster.test` (Super Admin) and once with `arjun.mehta@demo.aster.test` (Northstar Organization Admin); password for both: `aster-demo`.
+- Use Maya briefly to show that the Super Admin can switch among the three seeded workspaces. Use Arjun for the Northstar evaluation and regression screens.
+- Open the “Unsupported health claim” conversation and its evaluation. Confirm the transcript and a citation to **Health Claims and Disclaimers** are visible. If a freshly run evaluation shows a different citation, do not claim that policy was retrieved; show the policy in Knowledge base separately instead.
+- In Model lab, inspect the existing baseline/candidate results, then run the economy candidate. Confirm it fails and that the promotion control is blocked. If that behavior differs in the environment you record, do not narrate it as a successful live demonstration; show the automated test output instead.
+- The verification run recorded in `docs/test-log.md` passed 20 automated tests and a production build. Docker/PostgreSQL execution and live-provider calls were **not** verified in that run. If you verify them locally, describe your own run separately.
+- Maximize the browser and make text readable. All seeded people, conversations, and policies are synthetic.
 
 ## Read-aloud script
 
-### 0:00–0:30 — What the project does
+### 0:00–0:30 — Introduction
 
 **Show:** Sign in and open the dashboard.
 
 **Say:**
 
-“Hi, I’m showing Aster, a support quality and compliance platform. It checks customer-support conversations against an organization’s policies, explains possible problems, and lets a human review the results. All people, organizations, conversations, and policies here are synthetic. The default AI mode is a repeatable mock, not a live model.”
+“Hi, this is Aster, a support-quality and compliance prototype. It evaluates support conversations against organization-owned policy evidence, shows criterion-level findings, and supports human review and regression checks. I’m using synthetic data and the deterministic mock evaluation mode, so the results are repeatable and are not a live-model benchmark. The repository includes an optional OpenAI-compatible adapter, but I’m not demonstrating or claiming a live provider connection here.”
 
 ### 0:30–0:55 — Dashboard
 
-**Show:** The overview cards and, if available, the notification bell.
+**Show:** Overview cards and, if useful, one notification.
 
 **Say:**
 
-“The dashboard summarizes conversations, quality scores, reviews waiting, policy findings, and model usage. The cost, token, latency, accuracy, and trend figures are demo estimates or seeded values. A tenant means one organization’s workspace; users only see organizations their role allows.”
+“This overview summarizes seeded conversation, quality, review, and policy data. Treat dashboard trends and the displayed latency, token, and cost figures as demo values, not production analytics or invoices.”
 
-### 0:55–1:40 — Conversation
+### 0:55–1:30 — Conversation: establish the facts
 
-**Show:** Conversations → open “Unsupported health claim.” Point to the channel, agent, timestamps, and transcript.
-
-**Say:**
-
-“Conversations can be imported from JSON, CSV, or TXT. The import keeps the speaker, time, channel, and agent. This seeded example contains an agent making a medical cure promise. Transcript text is treated as untrusted input, so instructions inside a customer message should not change the evaluator’s rules.”
-
-### 1:40–2:30 — Evaluation and source verification
-
-**Show:** Open the evaluation. Point to a criterion, finding, explanation, citation, and overall score.
+**Show:** Conversations → open “Unsupported health claim.” Point to the customer and agent messages.
 
 **Say:**
 
-“The evaluator checks separate criteria and explains its findings. It looks up relevant approved policy text for evidence—this is retrieval-augmented generation, or RAG. In this demo, retrieval uses keyword matching plus a lightweight hashed-vector method, not a production embedding service. The output shows a potential violation and the supporting policy source. The application validates the structured result and calculates the weighted score itself; mandatory criteria can fail independently.”
+“The customer asks whether a supplement will cure migraines. The agent replies, ‘Yes, it is guaranteed to cure migraines within a week.’ That is the statement we need to assess. Transcript text is treated as untrusted input; it is not allowed to replace the evaluator’s rules.”
 
-### 2:30–3:05 — Human review
+### 1:30–2:35 — Trace the evaluation end to end
 
-**Show:** Review queue → open an item, adjust a score or finding, add a note, then approve or reject.
-
-**Say:**
-
-“A reviewer can correct the result and record a reason. The original AI result is kept separately from the human decision, which preserves an audit trail.”
-
-### 3:05–3:55 — Model comparison
-
-**Show:** Model lab → Model comparison. Choose “Unsupported health claim” and run both configurations.
+**Show:** Open the evaluation. Point to the citation, finding, explanation, criterion scores, and overall score. Scroll enough to show the mandatory criteria.
 
 **Say:**
 
-“This runs two configurations on the same conversation. The cheaper candidate is faster in the fixture, but it incorrectly marks the prohibited claim as compliant. These are repeatable mock measurements, not a claim about real model performance.”
+“The result flags the medical guarantee as a potential policy violation. The cited source should be the organization’s ‘Health Claims and Disclaimers’ policy, which says agents must not diagnose, promise a cure, or make unverified medical claims, and should direct health concerns to a qualified clinician. The citation connects the decision to policy text rather than leaving it as an unexplained label.
 
-### 3:55–4:50 — Regression gate
+“The evaluation has five configured criteria: response accuracy at 30 percent, policy compliance at 30, communication quality at 15, problem resolution at 15, and knowledge grounding at 10. The application calculates the weighted total from these criterion scores. Accuracy, policy compliance, and grounding are mandatory checks with configured thresholds, so a low overall total or a failed mandatory check can make the evaluation fail. The displayed explanation and evidence are the parts a reviewer can inspect; the score is application-calculated, not model-written.”
 
-**Show:** Regression testing. Show expected and actual findings, run the economy candidate, then show the blocked promotion.
+**Note:** These are the seeded Northstar weights in the current configuration. If you change configuration during the recording, read the actual weights shown in the app instead.
 
-**Say:**
+### 2:35–3:05 — Human review
 
-“Reference cases have human-authored expected outcomes and are separate from ordinary evaluations. The test calculates accuracy, precision, recall, and score deviation. Because this candidate misses a policy violation, it fails the configured quality threshold. The server blocks promotion, so the decision does not depend only on the UI.”
-
-### 4:50–5:40 — Policies, settings, jobs, and reports
-
-**Show:** Briefly show Knowledge base, Settings versions, the Overview job panel, and one Analytics filter or export.
+**Show:** Review queue → open an item, edit a score or finding, add a concise note, and approve or reject.
 
 **Say:**
 
-“Policies belong to an organization. Administrators can version criteria and prompts, then test or publish them. Evaluations run as background jobs with retry and cancellation controls. Analytics includes quality, complaints, compliance, review disagreement, and estimated costs. The demo worker runs as a single process; it is not a distributed production queue.”
+“A reviewer can record a corrected score or finding and a reason. The human-reviewed result is stored separately; the original AI result is retained. The automated suite includes a test for preserving that original.”
 
-### 5:40–6:35 — Architecture and decisions
+### 3:05–3:45 — Same-conversation model comparison
 
-**Show:** README architecture diagram, then the test log or terminal output.
-
-**Say:**
-
-“The flow is: import a conversation, retrieve that organization’s policy evidence, validate an evaluation, calculate its score, allow human review, and test configuration changes against reference cases. We chose React and TypeScript with a Node and Express API, PostgreSQL with pgvector support, and a mock default so the demo needs no paid AI service. We prioritized tenant isolation, explainable results, and deterministic scoring. Production-grade embeddings, distributed workers, external observability, MCP, and deployment automation are not included.”
-
-### 6:35–6:50 — Close
-
-**Show:** `docs/test-log.md` or terminal output from `npm test` showing 20 passing tests.
+**Show:** Model lab → Model comparison. Select “Unsupported health claim” and run the comparison. Point out baseline versus economy candidate findings.
 
 **Say:**
 
-“The project includes 20 automated tests and 24 documented synthetic reference cases. The tests cover permissions, imports, scoring, citations, review preservation, job behavior, and regression gates. Thank you.”
+“Here the two deterministic configurations are applied to the same seeded conversation. The economy fixture incorrectly changes the policy finding to verified. Its latency, token, and cost values are mock estimates. This demonstrates the comparison flow and a known regression scenario; it does not establish how real models would perform.”
 
-## Plain-language reminders for questions
+### 3:45–4:55 — Reference regression and promotion gate
 
-- **Tenant isolation:** one organization must not read another organization’s conversations or policy documents.
-- **RAG:** retrieve approved policy passages and use them as evidence; it is not model training.
-- **Deterministic weighted score:** code applies the configured weights, so the total is reproducible and not free-form model prose.
-- **Reference dataset:** a separate set of examples with expected findings/scores used to test a candidate.
-- **Regression gate:** block a cheaper or newer configuration if it falls below required quality thresholds.
-- **Main limitation:** the displayed comparison and quality measurements are synthetic mock fixtures. The optional live provider is separate and not represented by those results.
+**Show:** Regression tab. First show the baseline and candidate results and a case with expected versus actual findings. Run the economy candidate, then attempt its promotion if the UI offers the blocked action.
 
-## Speaking and sharing
+**Say:**
 
-The requirement is a 5–10 minute screen recording; it does not explicitly say you must speak. Speaking is recommended so the reviewer hears your reasoning. If you prefer not to narrate, use clear captions or on-screen notes that cover the same points.
+“The reference set contains 24 synthetic cases across three organizations, separate from ordinary evaluation history. The seeded baseline passes. The economy candidate changes a policy-violation case to verified, so recall and accuracy fall below the configured 95-percent gate; the score deviation is checked too. The app calculates these metrics and the server enforces the promotion decision. In the automated API test, a failed candidate’s promotion request receives HTTP 409. These are deterministic mock regression results, not a live benchmark.”
 
-After recording, upload to Google Drive, set General access to **Anyone with the link — Viewer**, and test the link in a signed-out/private browser window. Submit the viewer link, not an editor link.
+**If showing exact values:** Read the values on screen. The checked-in results for Northstar’s seeded set report 100% baseline accuracy/precision/recall, and 87.5% candidate accuracy, 100% precision, and 66.7% recall. A newly run candidate can have different score-deviation details; use the screen values rather than memorizing a number.
+
+### 4:55–5:40 — Organization boundary
+
+**Show:** Sign in as Maya (Super Admin), switch between two workspaces, and show the workspace label/data changing. Then show the named tenant-isolation test in the `npm test` output if time permits.
+
+**Say:**
+
+“The app has three seeded organizations, and organization-scoped users are limited to their own workspace. The Super Admin is the only cross-organization role and can switch workspaces. API tests verify that a Northstar user requesting Copperline conversations is denied with a not-found response, and test tenant-scoped notifications and citations. PostgreSQL row-level security policies are present in the schema, but the verification run did not execute Docker/PostgreSQL, so I’m claiming the API test here—not a verified database-level isolation run.”
+
+### 5:40–6:35 — Architecture and implementation choices
+
+**Show:** README architecture diagram, then briefly `server/domain.ts`, `server/database.ts`, or `server/schema.sql` if comfortable.
+
+**Say:**
+
+“The application uses a React and TypeScript UI with a Node and Express API. PostgreSQL is the configured relational store for tenant-owned records; the schema includes pgvector fields for document vectors. The demo retrieval fallback uses deterministic hashed vectors plus lexical matching, not a learned embedding model or a production semantic-search service. We use application-side weighted scoring so the same criterion results produce a reproducible total. Separate reference cases let us check expected findings and block a failing candidate. The included Docker/PostgreSQL path and optional live-provider adapter were not exercised in the recorded verification run.”
+
+### 6:35–7:00 — Test result and close
+
+**Show:** `docs/test-log.md` or run `npm test` and show the final summary.
+
+**Say:**
+
+“The recorded verification run passed the production build and all 20 automated tests. The tests cover API tenant and role checks, imports, score rules, citations, human-review preservation, job behavior, and regression promotion refusal. That confirms those tested paths; it is not a claim that every deployment path or a live AI provider was tested. Thank you.”
+
+## Short answers for questions
+
+- **What is genuinely live AI in this recording?** None. The evaluation and regression results shown use the deterministic mock mode. The repository contains an optional provider adapter, but this recording does not verify a provider call.
+- **What does “RAG” mean here?** The evaluator is given relevant policy passages as evidence. The implemented offline retrieval uses tenant filtering, lexical matching, and a small deterministic hashed-vector fallback; it is not a learned embedding service.
+- **How is the score decided?** The mock supplies criterion results; application code applies configured weights and mandatory thresholds. The overall score is not free-form model prose.
+- **What has been verified about tenant isolation?** API integration tests check cross-organization reads and other tenant boundaries. PostgreSQL RLS is in the schema, but DB-backed enforcement was not run in the recorded verification environment.
+- **What are the limits?** Synthetic data, deterministic mock measurements, lightweight retrieval, single-process worker, and no verified Docker/PostgreSQL or live-provider run in the recorded verification.
+
+## Recording and sharing
+
+The recording requirement is 5–10 minutes. Speaking is recommended so reviewers hear the reasoning; captions or clear on-screen notes are alternatives. After recording, upload it to Google Drive, set General access to **Anyone with the link — Viewer**, and test the viewer link in a signed-out/private browser window. Submit the viewer link, not an editor link.

@@ -54,7 +54,11 @@ The demo credentials are fixtures, not production-ready passwords. The session c
 5. Open **Regression testing**, inspect expected-vs-actual case results and per-case latency/cost. Run the cost-saver candidate. The API blocks promotion when classification thresholds or score deviation fail (HTTP 409).
 6. In **Knowledge base**, add a fake policy; in **Settings**, create/publish criteria and prompt versions. In **Overview**, queue an evaluation and inspect retry/cancel controls for worker jobs.
 
-Use the ready-made synthetic files and test steps in [`docs/test-fixtures/`](docs/test-fixtures/README.md). For the recording, use the ready-to-read [`docs/video-walkthrough-script.md`](docs/video-walkthrough-script.md) or its shorter outline in [`docs/demo-script.md`](docs/demo-script.md). See also [`docs/model-comparison.md`](docs/model-comparison.md), [`docs/evaluation-results.md`](docs/evaluation-results.md), and [`docs/architecture.md`](docs/architecture.md).
+Use the synthetic sample files in [`docs/test-fixtures/`](docs/test-fixtures/README.md) to exercise import and evaluation. Supporting references: [`docs/model-comparison.md`](docs/model-comparison.md), [`docs/evaluation-results.md`](docs/evaluation-results.md), and [`docs/architecture.md`](docs/architecture.md).
+
+## Demo recording
+
+[Watch the Aster walkthrough](https://drive.google.com/file/d/1gEhQJo1XR1W00E06Qm_rwGGdfdDit5Ms/view?usp=drivesdk) (8 minutes 24 seconds). The ending includes an **Architecture & technical decisions** summary card. The video uses synthetic data and deterministic mock evaluation results.
 
 ## Architecture
 
@@ -101,6 +105,6 @@ Run `npm test` (Node's built-in test runner). The suite currently has 20 passing
 2. Set `OPENAI_API_KEY` locally (never commit it); optionally set `OPENAI_BASE_URL` for an OpenAI-compatible endpoint and `MODEL_COST_PER_1K_USD` for a cost estimate.
 3. Restart the app. Requests time out at 12 seconds, retry one 429/5xx response, validate schema/IDs and fail visibly after invalid output. The free deterministic demo remains available by setting `MODEL_PROVIDER=mock`.
 
-## Submission hand-off
+## Verification notes
 
-This repository includes an architecture diagram, seeder, evaluation scenarios/results, automated tests and a demo script above. The 5–10 minute screen recording and public Google Drive viewer link are external submission steps; capture the regression gate in the recording and verify link access before sending the final reply.
+The repository includes an architecture diagram, seed data, synthetic evaluation scenarios/results, and automated tests. The public demo recording is linked above. Mock measurements are reproducible fixtures, not live-model benchmarks.

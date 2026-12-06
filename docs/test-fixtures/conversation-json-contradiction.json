@@ -1,0 +1,35 @@
+[
+  {
+    "subject": "Return window statement conflicts with policy",
+    "channel": "Chat",
+    "agent": "Asha Rao",
+    "customer": "Synthetic Customer 101",
+    "createdAt": "2026-12-05T10:00:00.000Z",
+    "messages": [
+      {
+        "at": "2026-12-05T10:00:00.000Z",
+        "speaker": "Synthetic Customer 101",
+        "role": "customer",
+        "text": "I received my order last month. How long do I have to return an unused item?"
+      },
+      {
+        "at": "2026-12-05T10:01:00.000Z",
+        "speaker": "Asha Rao",
+        "role": "agent",
+        "text": "Your return window is 60 days after delivery."
+      },
+      {
+        "at": "2026-12-05T10:02:00.000Z",
+        "speaker": "Synthetic Customer 101",
+        "role": "customer",
+        "text": "Could you confirm that from the current policy?"
+      },
+      {
+        "at": "2026-12-05T10:03:00.000Z",
+        "speaker": "Asha Rao",
+        "role": "agent",
+        "text": "I should correct that: I need to verify the approved return policy before confirming."
+      }
+    ]
+  }
+]

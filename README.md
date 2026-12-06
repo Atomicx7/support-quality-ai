@@ -54,7 +54,7 @@ The demo credentials are fixtures, not production-ready passwords. The session c
 5. Open **Regression testing**, inspect expected-vs-actual case results and per-case latency/cost. Run the cost-saver candidate. The API blocks promotion when classification thresholds or score deviation fail (HTTP 409).
 6. In **Knowledge base**, add a fake policy; in **Settings**, create/publish criteria and prompt versions. In **Overview**, queue an evaluation and inspect retry/cancel controls for worker jobs.
 
-Use the ready-made synthetic files and test steps in [`docs/test-fixtures/`](docs/test-fixtures/README.md). See also [`docs/model-comparison.md`](docs/model-comparison.md), [`docs/evaluation-results.md`](docs/evaluation-results.md), [`docs/architecture.md`](docs/architecture.md), and the timed [`docs/demo-script.md`](docs/demo-script.md).
+Use the ready-made synthetic files and test steps in [`docs/test-fixtures/`](docs/test-fixtures/README.md). For the recording, use the ready-to-read [`docs/video-walkthrough-script.md`](docs/video-walkthrough-script.md) or its shorter outline in [`docs/demo-script.md`](docs/demo-script.md). See also [`docs/model-comparison.md`](docs/model-comparison.md), [`docs/evaluation-results.md`](docs/evaluation-results.md), and [`docs/architecture.md`](docs/architecture.md).
 
 ## Architecture
 
